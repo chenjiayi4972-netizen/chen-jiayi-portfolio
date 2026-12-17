@@ -1,0 +1,155 @@
+{
+  "site": {
+    "name": "陈家宜",
+    "nameEn": "CHEN JIAYI",
+    "role": "游戏环境美术",
+    "roleEn": "ENVIRONMENT ARTIST",
+    "tagline": "游戏环境美术 / 地编 / 场景设计",
+    "taglineEn": "Environment Art / Level Art / Concept Design",
+    "intro": "关注游戏环境美术、建筑空间与环境叙事，具备从前期概念设计、三维资产制作、PBR材质到UE5实时场景整合的项目实践经验，同时持续探索三维辅助概念设计与AI辅助创作工作流。",
+    "school": "顺德职业技术大学",
+    "major": "数字媒体艺术设计",
+    "education": "2024.09—2027.06（预计）",
+    "direction": "游戏环境美术 / 地编 / 三维场景美术 / 环境概念设计",
+    "directionEn": "Environment Art / Level Artist / 3D Scene Art / Environment Concept Design",
+    "contact": "",
+    "resume": "assets/resume/chen-jiayi-resume.pdf",
+    "profilePhoto": "assets/profile/profile-photo.png",
+    "videoCover": "A01",
+    "videoQr": "assets/videos/guichao-showreel-qr.jpg",
+    "videoUrl": "https://b23.tv/YXs393c"
+  },
+  "profile": {
+    "bio": "我是陈家宜，顺德职业技术大学数字媒体艺术设计专业学生，目前主要学习游戏环境美术、三维场景制作及UE5实时场景整合。关注建筑空间、环境叙事、光影构图及不同文化背景下的场景视觉表达，具备从前期概念设计、手绘探索到三维资产制作和实时场景整合的项目实践经验。",
+    "goal": "同时持续学习模块化资产制作、游戏场景优化及AI辅助设计工作流，希望在实际游戏项目中进一步提升美术表现与技术制作能力。",
+    "education": "顺德职业技术大学 / 数字媒体艺术设计 / 2024.09—2027.06（预计）",
+    "positions": ["游戏环境美术实习生", "3D场景美术实习生", "Level Artist / 关卡美术实习生"],
+    "skills": [
+      ["3D PRODUCTION", "Blender / ZBrush", "三维建模、建筑构件制作、模型组合、雕刻"],
+      ["TEXTURING", "Substance 3D Painter", "UV相关制作流程、PBR材质及贴图制作"],
+      ["REAL-TIME ENGINE", "Unreal Engine 5", "场景整合、灯光、植被布局、镜头及基础蓝图交互"],
+      ["CONCEPT & DRAWING", "手绘概念设计", "建筑设计、透视、色彩、三维辅助手绘"],
+      ["POST-PRODUCTION", "DaVinci Resolve", "剪辑、色彩校正、氛围调整及视频输出"],
+      ["AI-ASSISTED DESIGN", "AI辅助视觉探索", "提示词设计、设计迭代及工作流应用"]
+    ]
+  },
+  "gameStudies": [
+    {
+      "no": "01",
+      "id": "composition-path",
+      "title": "环境构图与路径引导",
+      "titleEn": "Environmental Composition & Path Guidance",
+      "asset": "G01",
+      "analysis": [
+        "铁轨形成自然的曲线引导，将视线从近景延伸至远处。",
+        "水塔作为视觉锚点，帮助建立空间方向感。",
+        "前景人物、中景森林、远景山体形成清晰的空间层次。",
+        "空气透视与雾气强化场景纵深。"
+      ],
+      "keywords": ["视觉引导", "空间层次", "地标设计", "空气透视"]
+    },
+    {
+      "no": "02",
+      "id": "lighting-storytelling",
+      "title": "灯光氛围与环境叙事",
+      "titleEn": "Lighting, Atmosphere & Environmental Storytelling",
+      "asset": "G02",
+      "analysis": [
+        "大面积冷蓝灰色环境与局部橙色火光形成冷暖对比。",
+        "利用局部高亮区域建立视觉焦点，暗示玩家前进方向。",
+        "积雪、木屋、马匹与废旧车轮共同构建环境叙事。"
+      ],
+      "keywords": ["冷暖关系", "灯光焦点", "环境叙事", "氛围塑造"]
+    }
+  ],
+  "assets": {
+    "A01": { "name": "祠堂·归来最终场景静帧", "path": "assets/guichao/final/A01-ancestral-hall-final.png", "group": "guichao/final", "ratio": "16 / 10", "note": "《归潮》首页主视觉" },
+    "A02": { "name": "断桥·岁月最终场景静帧", "path": "assets/guichao/final/A02-broken-bridge-final.png", "group": "guichao/final", "ratio": "16 / 10", "note": "《归潮》最终环境静帧" },
+    "A03": { "name": "码头·离乡最终场景静帧", "path": "assets/guichao/final/A03-wharf-final.png", "group": "guichao/final", "ratio": "16 / 10", "note": "《归潮》最终环境静帧" },
+    "A04": { "name": "侨批·记忆视觉素材", "path": "assets/guichao/final/A04-qiaopi-memory.png", "group": "guichao/final", "ratio": "4 / 3", "note": "《归潮》记忆主题视觉" },
+    "A05": { "name": "视觉参考资料与分析", "path": "assets/guichao/reference/A05-reference-board.png", "group": "guichao/reference", "ratio": "16 / 10", "note": "前期参考资料整理 / 图片版权归原作者所有" },
+    "A06": { "name": "原创全局场景概念布局", "path": "assets/guichao/concept/A06-global-concept.png", "group": "guichao/concept", "ratio": "4 / 3", "note": "原创场景概念探索" },
+    "A07": { "name": "潮汕建筑立面设计", "path": "assets/guichao/concept/A07-architecture-concept.png", "group": "guichao/concept", "ratio": "4 / 3", "note": "原创建筑设计" },
+    "A08": { "name": "传统纹样设计", "path": "assets/guichao/concept/A08-ornament-design.png", "group": "guichao/concept", "ratio": "4 / 3", "note": "原创手绘纹样" },
+    "A09": { "name": "祠堂白盒空间布局", "path": "assets/guichao/blockout/A09-blockout-hall.png", "group": "guichao/blockout", "ratio": "16 / 10", "note": "早期白盒 / 空间布局探索" },
+    "A10": { "name": "场景规划截图", "path": "assets/guichao/blockout/A10-blockout-layout.png", "group": "guichao/blockout", "ratio": "16 / 10", "note": "空间规划与镜头探索" },
+    "A11": { "name": "门楼与建筑构件", "path": "assets/guichao/modeling/A11-gatehouse-model.png", "group": "guichao/modeling", "ratio": "4 / 3", "note": "核心资产制作" },
+    "A12": { "name": "主祠堂建筑模型", "path": "assets/guichao/modeling/A12-ancestral-hall-model.png", "group": "guichao/modeling", "ratio": "4 / 3", "note": "核心资产制作" },
+    "A13": { "name": "红头船方案", "path": "assets/guichao/modeling/A13-red-head-boat.png", "group": "guichao/modeling", "ratio": "4 / 3", "note": "核心资产 / 模型来源与个人制作范围" },
+    "A14": { "name": "ZBrush传统装饰雕刻", "path": "assets/guichao/sculpting/A14-zbrush-sculpt.png", "group": "guichao/sculpting", "ratio": "4 / 3", "note": "传统纹样数字化转化" },
+    "A15": { "name": "嵌瓷装饰材质", "path": "assets/guichao/texturing/A15-ornament-material.png", "group": "guichao/texturing", "ratio": "4 / 3", "note": "Substance 3D Painter 材质制作过程" },
+    "A16": { "name": "青绿色屋顶瓦片材质", "path": "assets/guichao/texturing/A16-roof-tile-material.png", "group": "guichao/texturing", "ratio": "4 / 3", "note": "Substance 3D Painter 材质制作过程" },
+    "A17": { "name": "UE5初始布局", "path": "assets/guichao/unreal/A17-ue5-layout.png", "group": "guichao/unreal", "ratio": "16 / 10", "note": "实时场景整合过程" },
+    "A18": { "name": "模型处理与资源管理", "path": "assets/guichao/optimization/A18-resource-management.png", "group": "guichao/optimization", "ratio": "4 / 3", "note": "性能记录 / 资源整理" },
+    "A19": { "name": "交互触发逻辑", "path": "assets/guichao/blueprint/A19-interaction-trigger.png", "group": "guichao/blueprint", "ratio": "16 / 10", "note": "UE5蓝图交互截图" },
+    "A20": { "name": "NPC对话逻辑", "path": "assets/guichao/blueprint/A20-npc-dialogue.png", "group": "guichao/blueprint", "ratio": "16 / 10", "note": "UE5蓝图交互截图" },
+    "A21": { "name": "DaVinci Resolve剪辑与调色", "path": "assets/guichao/postproduction/A21-davinci-post.png", "group": "guichao/postproduction", "ratio": "16 / 10", "note": "镜头设计与后期制作" },
+    "A22": { "name": "《归潮》AI辅助视觉设计海报", "path": "assets/guichao/visual-design/A22-ai-poster.png", "group": "guichao/visual-design", "ratio": "4 / 5", "note": "项目视觉延展 / AI辅助创作范围" },
+    "G01": { "name": "RDR2环境构图与路径引导", "path": "assets/game-studies/G01-rdr2-composition.jpg", "group": "game-studies", "ratio": "16 / 9", "note": "《荒野大镖客：救赎2》环境研究" },
+    "G02": { "name": "RDR2灯光氛围与环境叙事", "path": "assets/game-studies/G02-rdr2-lighting.jpg", "group": "game-studies", "ratio": "16 / 9", "note": "《荒野大镖客：救赎2》环境研究" },
+    "B01": { "name": "幻想城堡最终概念效果", "path": "assets/fantasy-castle/B01-final-concept.png", "group": "fantasy-castle", "ratio": "16 / 9", "note": "第二项目首屏主视觉" },
+    "B02": { "name": "城堡多通道分解及三维辅助绘制", "path": "assets/fantasy-castle/B02-render-passes.png", "group": "fantasy-castle", "ratio": "16 / 9", "note": "渲染通道与三维辅助绘制" },
+    "B03": { "name": "Blender建筑模型重组与复用", "path": "assets/fantasy-castle/B03-kitbashing.png", "group": "fantasy-castle", "ratio": "16 / 9", "note": "模型重组与复用 / KITBASHING" },
+    "B04": { "name": "建筑立面、构件及雕像概念草图", "path": "assets/fantasy-castle/B04-architecture-sketches.png", "group": "fantasy-castle", "ratio": "4 / 3", "note": "建筑概念草图" },
+    "B05": { "name": "初期场景布局及透视线稿", "path": "assets/fantasy-castle/B05-early-composition.png", "group": "fantasy-castle", "ratio": "4 / 3", "note": "初期构图与空间探索" },
+    "B06": { "name": "机械装置细化设计及模型重组手绘练习", "path": "assets/art-studies/B06-hard-surface-detail.png", "group": "art-studies", "ratio": "4 / 3", "note": "日常手绘设计练习" },
+    "B07": { "name": "基础几何体及机械结构推演练习", "path": "assets/art-studies/B07-form-study.png", "group": "art-studies", "ratio": "4 / 3", "note": "日常手绘设计练习" },
+    "B08": { "name": "西式建筑三维白模", "path": "assets/art-studies/B08-3d-base.png", "group": "art-studies", "ratio": "4 / 3", "note": "三维基础" },
+    "B09": { "name": "西式建筑三维辅助手绘效果", "path": "assets/art-studies/B09-paintover.png", "group": "art-studies", "ratio": "4 / 3", "note": "三维辅助手绘" },
+    "B10": { "name": "食物静物色彩绘画练习", "path": "assets/art-studies/B10-color-study.png", "group": "art-studies", "ratio": "1179 / 1169", "note": "色彩练习" },
+    "B11": { "name": "居民楼楼梯环境绘画练习", "path": "assets/art-studies/B11-stairwell-study.png", "group": "art-studies", "ratio": "4 / 3", "note": "环境绘画练习" }
+  },
+  "projects": {
+    "return-to-the-tide": {
+      "number": "项目 01",
+      "numberEn": "PROJECT 01",
+      "cover": "A01",
+      "title": "《归潮》",
+      "titleEn": "RETURN TO THE TIDE",
+      "type": "潮汕侨乡文化·三维游戏环境设计",
+      "typeEn": "3D Game Environment Design",
+      "role": "游戏环境美术 / 地编 / 环境叙事",
+      "roleEn": "Environment Art / Level Art / Environmental Storytelling",
+      "intro": "以潮汕侨乡文化为背景，通过码头、断桥与祠堂三个具有叙事联系的空间节点，构建关于离乡、岁月、归来、记忆与文化传承的三维实时场景。",
+      "software": "Blender / ZBrush / Substance 3D Painter / Unreal Engine 5 / DaVinci Resolve",
+      "sections": [
+        { "id": "final", "no": "01", "title": "FINAL ENVIRONMENT SHOWCASE", "cn": "最终场景展示", "body": "祠堂近景作为主视觉，断桥、码头及侨批作为补充，按项目节点呈现最终场景构图与环境关系。", "assets": ["A01", "A02", "A03", "A04"], "layout": "hero" },
+        { "id": "world", "no": "02", "title": "WORLD BUILDING & DESIGN CONCEPT", "cn": "世界观与设计概念", "body": "项目围绕离乡、漂泊、岁月与归乡展开。通过旧码头、断桥与传统祠堂的空间旅程，让玩家通过场景探索感受故乡的变化与记忆。", "keywords": "离乡 / 岁月 / 归来 / 记忆 / 传承", "layout": "text" },
+        { "id": "route", "no": "03", "title": "ENVIRONMENTAL STORYTELLING", "cn": "环境叙事与空间规划", "body": "用三个主要空间节点建立叙事联系，示意路线用于表达空间关系与叙事路径。", "layout": "flow" },
+        { "id": "reference", "no": "04", "title": "REFERENCE COLLECTION & ANALYSIS", "cn": "视觉调研与参考分析", "body": "前期参考资料收集与整理，图片版权归原作者所有。参考资料用于提取建筑比例、院落关系、嵌瓷纹样、码头结构与地域植被特征。", "assets": ["A05"], "layout": "reference" },
+        { "id": "concept", "no": "05", "title": "ORIGINAL CONCEPT DRAWINGS", "cn": "原创手绘与概念设计", "body": "展示从二维概念向三维资产转化的设计过程。早期方案与最终效果不一致的部分，保留为概念探索或设计迭代。", "assets": ["A06", "A07", "A08"], "layout": "light" },
+        { "id": "blockout", "no": "06", "title": "BLOCKOUT & LEVEL DESIGN", "cn": "场景白盒与关卡空间", "body": "从概念设计进入三维空间搭建，逐步确定建筑体块、地形路径、镜头构图、视觉焦点与场景尺度。", "assets": ["A09", "A10"], "layout": "compare" },
+        { "id": "assets", "no": "07", "title": "CORE ASSET PRODUCTION", "cn": "核心资产制作", "body": "通过建筑结构拆分、重复构件复用、独立资产制作及组合搭建，完成具有潮汕地域特征的核心场景资产；素材说明中标注第三方资产与个人制作范围。", "assets": ["A11", "A12", "A13"], "layout": "assets" },
+        { "id": "sculpt", "no": "08", "title": "SCULPTING & ORNAMENT DESIGN", "cn": "传统纹样与雕刻", "body": "传统文化参考 → 手绘纹样设计 → Alpha图案制作 → ZBrush雕刻 → 三维建筑装饰。", "assets": ["A14"], "layout": "feature" },
+        { "id": "materials", "no": "09", "title": "TEXTURING", "cn": "材质与贴图制作", "body": "根据建筑构件及装饰资产的材质需求，进行UV整理、基础颜色设置、粗糙度调整及表面细节处理，展示现有材质制作过程。", "assets": ["A15", "A16"], "layout": "materials" },
+        { "id": "realtime", "no": "10", "title": "REAL-TIME ENVIRONMENT", "cn": "UE5实时场景整合", "body": "展示从初始空间布局到最终环境氛围的变化：建筑资产导入、地形组织、植被布局、道具摆放、前中远景层次、灯光雾效与镜头构图。", "assets": ["A17"], "layout": "feature" },
+        { "id": "blueprint", "no": "11", "title": "REAL-TIME INTERACTION", "cn": "实时交互展示", "body": "进入交互范围 → 显示提示 → 按键触发 → NPC对话 → 结束交互 → 恢复探索。展示基础交互逻辑与实时引擎工作流程。", "assets": ["A19", "A20"], "layout": "blueprint" },
+        { "id": "post", "no": "12", "title": "CINEMATICS & POST-PRODUCTION", "cn": "镜头设计与影视后期", "body": "UE5镜头构图、渲染输出、视频剪辑、色彩校正与氛围调色服务于环境美术效果与场景叙事。", "assets": ["A21"], "layout": "feature" },
+        { "id": "visual", "no": "13", "title": "PROJECT VISUAL DEVELOPMENT", "cn": "项目视觉延展", "body": "AI辅助视觉设计作为项目包装与视觉延展，记录文化元素提取、视觉探索与版式设计过程，并标明其与UE5场景制作的关系。", "assets": ["A22"], "layout": "visual" },
+        { "id": "reflection", "no": "14", "title": "CONTRIBUTION & REFLECTION", "cn": "个人贡献与项目反思", "body": "通过《归潮》的制作，完成从前期调研、概念设计、三维资产制作、PBR材质到UE5场景整合及基础交互的项目实践。提升方向包括更规范的游戏资产流程、模块化场景资产设计、UV与贴图资源利用率、场景性能分析与优化，以及更成熟的环境构图与灯光设计。", "layout": "text" }
+      ]
+    },
+    "fantasy-castle": {
+      "number": "项目 02",
+      "numberEn": "PROJECT 02",
+      "cover": "B01",
+      "title": "幻想城堡",
+      "titleEn": "FANTASY CASTLE",
+      "type": "三维辅助环境概念设计",
+      "typeEn": "3D-Assisted Environment Concept Design",
+      "role": "建筑造型分析 / 场景透视 / 模型重组 / 手绘氛围",
+      "roleEn": "Architecture / Spatial Design / Kitbashing / Paintover",
+      "intro": "通过三维场景搭建辅助空间透视、建筑比例与构图建立，并结合手绘调整光影、色彩、云雾及整体环境氛围，形成具有幻想感与空间纵深的建筑环境概念作品。",
+      "software": "Blender / Photoshop",
+      "sections": [
+        { "id": "final", "no": "01", "title": "FINAL CONCEPT ART", "cn": "最终概念效果", "body": "环境概念设计主视觉。最终概念图由三维基础场景、渲染通道与手绘调整共同完成，呈现建筑空间与环境氛围设计。", "assets": ["B01"], "layout": "castleHero" },
+        { "id": "composition", "no": "02", "title": "INITIAL COMPOSITION", "cn": "初期布局与构图探索", "body": "展示建筑入口、空间层次、前景结构及视觉焦点的早期探索。早期线稿与最终城堡构图存在差异，体现设计迭代。", "assets": ["B05"], "layout": "light" },
+        { "id": "architecture", "no": "03", "title": "ARCHITECTURAL CONCEPT SKETCHES", "cn": "建筑概念草图", "body": "展示西式建筑立面、尖塔、拱门、装饰构件及雕像的概念探索。", "assets": ["B04"], "layout": "light" },
+        { "id": "kitbashing", "no": "04", "title": "KITBASHING", "cn": "模型重组与复用", "body": "通过对不同建筑模型及构件进行拆分、重组与复用，快速探索建筑造型和空间组合方案，为概念设计提供三维基础；标注模型来源与个人制作范围。", "assets": ["B03"], "layout": "feature" },
+        { "id": "passes", "no": "05", "title": "RENDER PASSES & PAINTOVER", "cn": "渲染通道与三维辅助绘制", "body": "利用三维基础场景及不同渲染通道辅助分析空间、明暗、物体区域与表面方向，为手绘调整和氛围塑造提供基础，展示三维辅助分析与绘画调整之间的工作关系。", "assets": ["B02", "B01"], "layout": "compare" },
+        { "id": "summary", "no": "06", "title": "PROJECT SUMMARY", "cn": "第二项目总结", "body": "通过三维工具辅助建立复杂建筑空间与透视关系，并结合手绘完成视觉调整，探索二维概念设计与三维制作相结合的环境美术工作流程。", "layout": "flowCastle" }
+      ]
+    }
+  }
+}
+
