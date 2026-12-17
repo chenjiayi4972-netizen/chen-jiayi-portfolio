@@ -57,7 +57,7 @@ function home() {
         <h1>${s.name}<br><em>${s.nameEn}</em></h1>
         <p class="hero-subtitle">${s.tagline}<span class="hero-subtitle-en">${s.taglineEn}</span></p>
         <p class="hero-intro">${s.intro}</p>
-        <div class="action-row"><a class="button primary" href="#/projects">查看项目 <span>↗</span></a><a class="button" href="#showreel">观看演示 <span>▶</span></a><a class="button" href="#/resume">查看简历 <span>↗</span></a></div>
+        <div class="action-row"><a class="button primary" href="#/projects">查看项目 <span>↗</span></a><a class="button" href="#showreel">观看演示 <span>▶</span></a></div>
       </div>
       <div class="hero-art" data-lightbox="A01">${placeholder('A01')}<div class="art-footer"><span>PROJECT 01 / 归潮</span><span>MAIN VISUAL ↗</span></div></div>
     </section>
@@ -154,15 +154,7 @@ function aboutPage() {
   return `<div class="page">${phaseTitle('关于我 / ABOUT', '关于我', 'ABOUT ME', p.bio)}
     <section class="profile-hero"><div class="profile-photo">${placeholder('A01','profile-placeholder')}<div class="profile-label">个人肖像 / PORTRAIT</div></div><div class="profile-copy"><span class="eyebrow">职业方向 / POSITIONING</span><h2>游戏环境美术<br><em>空间与场景设计</em></h2><p>${p.goal}</p><div class="profile-facts"><div><small>教育经历 / EDUCATION</small><b>${p.education}</b></div><div><small>求职方向 / DIRECTION</small><b>${s.direction}<span class="fact-en">${s.directionEn || ''}</span></b></div></div></div></section>
     <section class="section compact-section"><div class="section-head"><h2>专业能力 <em>CAPABILITIES</em></h2><p>按实际使用过的工具与流程整理能力范围。</p></div><div class="capability-grid">${p.skills.map(([group,tool,desc]) => `<article class="capability"><span class="eyebrow">${group}</span><h3>${tool}</h3><p>${desc}</p></article>`).join('')}</div></section>
-    <section class="section compact-section"><div class="index-note"><div><span class="eyebrow">求职方向 / OPEN FOR INTERNSHIP</span><h2>用空间<br>讲述场景。</h2></div><div><p>希望在实际游戏项目中继续提升环境构图、模块化资产、实时场景整合与性能分析能力。</p><a class="button primary" href="#/resume">查看简历 <span>↗</span></a></div></div></section>
-  </div>`;
-}
-
-function resumePage() {
-  const s = state.data.site, p = state.data.profile;
-  return `<div class="page">${phaseTitle('个人简历 / RESUME', '个人简历', 'RESUME', '聚焦游戏环境美术、地编、三维场景美术与环境概念设计方向。')}
-    <section class="resume-toolbar"><div><span class="eyebrow">简历文件 / RESUME FILE</span><p>PDF个人简历，可在线查看或下载。</p></div><div class="action-row"><a class="button" href="${s.resume}" target="_blank" rel="noreferrer">查看 PDF ↗</a><a class="button primary" href="${s.resume}" download>下载 PDF ↓</a></div></section>
-    <section class="resume-sheet"><div class="resume-head"><div><span class="eyebrow">陈家宜 / CHEN JIAYI · 2026</span><h2>${s.name}</h2><p>${s.role} / ${s.direction}<span class="fact-en">${s.directionEn || ''}</span></p></div><div class="resume-photo">${placeholder('A01','profile-placeholder')}<span>个人肖像 / PORTRAIT</span></div></div><div class="resume-columns"><div><section class="resume-block"><span class="eyebrow">个人简介 / PROFILE</span><p>${p.bio}</p><p>${p.goal}</p></section><section class="resume-block"><span class="eyebrow">教育经历 / EDUCATION</span><h3>${s.school}</h3><p>${s.major}<br>${s.education}</p></section><section class="resume-block"><span class="eyebrow">求职方向 / TARGET POSITIONS</span><ul>${p.positions.map(x => `<li>${x}</li>`).join('')}</ul></section></div><div><section class="resume-block"><span class="eyebrow">专业能力 / SKILLS</span><div class="resume-skills">${p.skills.map(([group,tool]) => `<div><b>${group}</b><span>${tool}</span></div>`).join('')}</div></section><section class="resume-block"><span class="eyebrow">精选项目 / SELECTED PROJECTS</span><div class="resume-project"><b>01 / 《归潮》 RETURN TO THE TIDE</b><span>游戏环境美术 / 地编 / UE5</span></div><div class="resume-project"><b>02 / 幻想城堡 FANTASY CASTLE</b><span>环境概念设计 / 三维辅助</span></div></section><section class="resume-block muted-block"><span class="eyebrow">联系方式 / CONTACT</span><p>联系方式请通过申请渠道获取。</p></section></div></div></section>
+    <section class="section compact-section"><div class="index-note"><div><span class="eyebrow">求职方向 / OPEN FOR INTERNSHIP</span><h2>用空间<br>讲述场景。</h2></div><div><p>希望在实际游戏项目中继续提升环境构图、模块化资产、实时场景整合与性能分析能力。</p><span class="eyebrow">欢迎通过申请渠道联系 / OPEN FOR INTERNSHIP</span></div></div></section>
   </div>`;
 }
 
@@ -171,7 +163,6 @@ function futurePage(kind) {
   if (kind === 'ai-workflow') return aiWorkflowPage();
   if (kind === 'game-studies') return gameStudiesPage();
   if (kind === 'about') return aboutPage();
-  if (kind === 'resume') return resumePage();
   return notFound();
 }
 
@@ -181,7 +172,7 @@ function render() {
   if (!state.data) return;
   const path = location.hash.replace(/^#\/?/, '').replace(/\/$/, '') || 'home';
   const parts = path.split('/');
-  let html = parts[0] === 'home' ? home() : parts[0] === 'projects' && parts[1] ? projectPage(parts[1]) : parts[0] === 'projects' ? projectsPage() : ['art-studies','ai-workflow','game-studies','about','resume'].includes(parts[0]) ? futurePage(parts[0]) : notFound();
+  let html = parts[0] === 'home' ? home() : parts[0] === 'projects' && parts[1] ? projectPage(parts[1]) : parts[0] === 'projects' ? projectsPage() : ['art-studies','ai-workflow','game-studies','about'].includes(parts[0]) ? futurePage(parts[0]) : notFound();
   $('#app').innerHTML = html;
   $$('.main-nav a').forEach(a => a.classList.toggle('active', a.dataset.route === parts[0] || (parts[0] === 'projects' && a.dataset.route === 'projects')));
   $('.main-nav')?.classList.remove('open');
@@ -204,7 +195,7 @@ function bindPageInteractions() {
 }
 
 function setupReveal() {
-  const targets = $$('#app .section, #app .project-section, #app .page-title, #app .future-grid, #app .profile-hero, #app .resume-sheet, #app .study-feature, #app .study-intro, #app .ai-split, #app .observation-note, #app .project-video');
+  const targets = $$('#app .section, #app .project-section, #app .page-title, #app .future-grid, #app .profile-hero, #app .study-feature, #app .study-intro, #app .ai-split, #app .observation-note, #app .project-video');
   if (!targets.length) return;
   targets.forEach((element, index) => {
     element.classList.add('reveal');
