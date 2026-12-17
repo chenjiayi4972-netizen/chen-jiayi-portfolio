@@ -651,3 +651,38 @@ body { overflow-x: hidden; }
   .hero-subtitle { font-size: 18px; }
   .hero-intro, .page-title p, .project-hero-intro, .section-head p, .card-meta p, .project-index-copy p, .project-section-body > p, .study-feature-copy p, .ai-case-copy > p, .profile-copy > p, .index-note p { font-size: 15px; }
 }
+
+/* Mobile Safari hardening: keep every layout inside the viewport. */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, video, svg { max-width: 100%; }
+.media-card, .project-section-body > *, .project-section-title, .study-image-figure, .game-study-case, .ai-case > * { min-width: 0; }
+.art-placeholder.loaded .placeholder-inner { visibility: hidden; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .page { width: 100%; max-width: 100%; min-width: 0; }
+  .hero, .project-hero, .project-section-body, .study-intro, .ai-split, .observation-note, .profile-hero, .ai-case, .study-feature, .game-study-analysis { min-width: 0; }
+  .project-nav { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+  .project-nav > a { flex: 0 0 auto; }
+  .project-section { scroll-margin-top: 130px; }
+  .media-grid, .media-grid.three, .compare-strip, .ai-flow { min-width: 0; }
+  .media-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .media-card, .media-art { width: 100%; max-width: 100%; min-width: 0; }
+  .media-card { margin: 0; }
+  .media-art { min-height: 0; }
+  .asset-image { object-fit: contain; }
+  .image-ready::before, .image-ready::after { opacity: 0; }
+  .image-ready { background: transparent; }
+  .study-image-frame.has-image { background: transparent; border-color: transparent; }
+  .study-image-frame.has-image::after { opacity: 0; }
+  .lightbox { min-width: 0; overflow: hidden; grid-template-columns: minmax(40px, 70px) minmax(0, 1fr) minmax(40px, 70px); }
+  .lightbox-figure, .lightbox-art, .lightbox-art .art-placeholder { min-width: 0; max-width: 100%; }
+  .lightbox-prev, .lightbox-next { min-width: 0; width: 100%; }
+}
+
+@media (max-width: 650px) {
+  .main-nav { top: 66px; width: 100%; max-width: 100vw; overflow-x: hidden; }
+  .project-nav { top: 66px; }
+  .project-section { scroll-margin-top: 120px; }
+  .media-grid.three, .compare-strip { grid-template-columns: 1fr; }
+  .lightbox { grid-template-columns: 32px minmax(0, 1fr) 32px; }
+}

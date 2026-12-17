@@ -1,5 +1,12 @@
 const state = { data: null, lightboxItems: [], lightboxIndex: 0 };
 
+function markImageReady(image) {
+  const placeholderBox = image.closest('.art-placeholder');
+  if (!placeholderBox) return;
+  placeholderBox.classList.add('loaded');
+  placeholderBox.closest('.media-art, .card-art, .hero-art, .project-index-art, .profile-photo, .showreel-cover, .lightbox-art')?.classList.add('image-ready');
+}
+
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
@@ -14,7 +21,7 @@ function asset(id) { return state.data.assets[id]; }
 function placeholder(id, extraClass = '') {
   const item = asset(id);
   return `<div class="art-placeholder ${extraClass}" data-id="${id}" data-path="${item.path}">
-    <img class="asset-image" src="${item.path}" alt="${item.name}" loading="lazy" onload="this.closest('.art-placeholder').classList.add('loaded')" onerror="this.remove()" />
+    <img class="asset-image" src="${item.path}" alt="${item.name}" loading="lazy" onload="markImageReady(this)" onerror="this.remove()" />
     <div class="placeholder-inner">
       <span class="placeholder-index">${id} / 图像资料</span>
       <span class="placeholder-title">${item.name}</span>
@@ -229,16 +236,33 @@ function openLightbox() { const id = state.lightboxItems[state.lightboxIndex]; c
 function closeLightbox() { $('#lightbox').classList.remove('open'); $('#lightbox').setAttribute('aria-hidden','true'); document.body.classList.remove('is-lightbox-open'); }
 function stepLightbox(delta) { if (!state.lightboxItems.length) return; state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxItems.length) % state.lightboxItems.length; openLightbox(); }
 
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => {
+  const anchor = location.hash.replace(/^#/, '');
+  if (anchor && !anchor.includes('/') && document.getElementById(anchor)) return;
+  render();
+});
 window.addEventListener('scroll', () => $('.back-top')?.classList.toggle('visible', window.scrollY > 500));
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); if (event.key === 'ArrowLeft') stepLightbox(-1); if (event.key === 'ArrowRight') stepLightbox(1); });
 document.addEventListener('click', event => {
+  if (!(event.target instanceof Element)) return;
+  const chapterLink = event.target.closest('.project-nav a[href^="#"]');
+  if (chapterLink) {
+    const target = document.querySelector(chapterLink.getAttribute('href'));
+    if (target) {
+      event.preventDefault();
+      const headerOffset = 130;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo(0, Math.max(0, targetTop));
+      history.replaceState(null, '', `${location.pathname}${location.search}${chapterLink.getAttribute('href')}`);
+      return;
+    }
+  }
   if (event.target === $('#lightbox')) closeLightbox();
   if (event.target.closest('.lightbox-close')) closeLightbox();
   if (event.target.closest('.lightbox-prev')) stepLightbox(-1);
   if (event.target.closest('.lightbox-next')) stepLightbox(1);
   if (event.target.closest('.back-top')) window.scrollTo({ top: 0, behavior: 'smooth' });
   if (event.target.closest('.menu-toggle')) { const nav = $('.main-nav'); const open = nav.classList.toggle('open'); $('.menu-toggle').setAttribute('aria-expanded', String(open)); }
-});
+}, true);
 
 loadData().then(render).catch(error => { console.error(error); $('#app').innerHTML = '<div class="loading">PORTFOLIO DATA FAILED TO LOAD</div>'; });
