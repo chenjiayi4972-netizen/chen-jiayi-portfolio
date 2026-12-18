@@ -1,33 +1,155 @@
+const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+const MAX_IMAGE_RETRIES = 2;
 const state = { data: null, lightboxItems: [], lightboxIndex: 0 };
+const imageLoader = {
+  active: 0,
+  queue: [],
+  queued: new WeakSet(),
+  loading: new WeakSet(),
+  observer: null,
+  maxConcurrent: /(^|-)2g/.test(navigator.connection?.effectiveType || '') ? 1 : 2
+};
 
 function markImageReady(image) {
+  image.dataset.loading = 'loaded';
+  image.classList.remove('image-error');
+  const studyFrame = image.closest('.study-image-frame');
+  studyFrame?.classList.remove('no-image');
+  studyFrame?.classList.add('has-image');
   const placeholderBox = image.closest('.art-placeholder');
-  if (!placeholderBox) return;
-  placeholderBox.classList.add('loaded');
-  placeholderBox.closest('.media-art, .card-art, .hero-art, .project-index-art, .profile-photo, .showreel-cover, .lightbox-art')?.classList.add('image-ready');
+  if (placeholderBox) {
+    placeholderBox.classList.remove('image-error');
+    placeholderBox.classList.add('loaded');
+    placeholderBox.closest('.media-art, .card-art, .hero-art, .project-index-art, .profile-photo, .showreel-cover, .lightbox-art')?.classList.add('image-ready');
+  }
+}
+
+function markImageError(image) {
+  image.dataset.loading = 'error';
+  image.closest('.art-placeholder')?.classList.add('image-error');
+  image.closest('.study-image-frame')?.classList.add('no-image');
 }
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-async function loadData() {
-  const response = await fetch('data/portfolio.json');
-  if (!response.ok) throw new Error('portfolio.json load failed');
-  state.data = await response.json();
+function wait(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+async function loadData(attempt = 0) {
+  try {
+    const response = await fetch('data/portfolio.json', { cache: 'default' });
+    if (!response.ok) throw new Error('portfolio.json load failed');
+    state.data = await response.json();
+  } catch (error) {
+    if (attempt >= MAX_IMAGE_RETRIES) throw error;
+    await wait(350 * (attempt + 1));
+    return loadData(attempt + 1);
+  }
 }
 
 function asset(id) { return state.data.assets[id]; }
 
-function placeholder(id, extraClass = '') {
+function displayPath(item) { return item.displayPath || item.path.replace(/\.(png|jpe?g)$/i, '.webp'); }
+function imagePriority(id, item, original = false) {
+  if (original) return 200;
+  if (id === 'A01') return 120;
+  if (item.group === 'guichao/final') return 100;
+  if (id === 'B01') return 90;
+  return 10;
+}
+
+function placeholder(id, extraClass = '', options = {}) {
   const item = asset(id);
+  const original = options.original === true;
+  const source = original ? item.path : displayPath(item);
+  const priority = imagePriority(id, item, original);
   return `<div class="art-placeholder ${extraClass}" data-id="${id}" data-path="${item.path}">
-    <img class="asset-image" src="${item.path}" alt="${item.name}" loading="lazy" onload="markImageReady(this)" onerror="this.remove()" />
+    <img class="asset-image" src="${TRANSPARENT_PIXEL}" data-src="${source}" data-original-src="${item.path}" data-asset-id="${id}" data-priority="${priority}" alt="${item.name}" loading="lazy" decoding="async"${priority >= 100 ? ' fetchpriority="high"' : ''} />
     <div class="placeholder-inner">
       <span class="placeholder-index">${id} / 图像资料</span>
       <span class="placeholder-title">${item.name}</span>
       <span class="placeholder-note">${item.note}</span>
     </div>
   </div>`;
+}
+
+function enqueueImage(image, priority = 0) {
+  if (!image?.isConnected || !image.dataset.src || image.dataset.loading === 'loaded' || imageLoader.loading.has(image) || imageLoader.queued.has(image)) return;
+  imageLoader.queued.add(image);
+  imageLoader.queue.push({ image, priority: Number(image.dataset.priority || priority) });
+  pumpImageQueue();
+}
+
+function pumpImageQueue() {
+  imageLoader.queue.sort((a, b) => b.priority - a.priority);
+  while (imageLoader.active < imageLoader.maxConcurrent && imageLoader.queue.length) {
+    const job = imageLoader.queue.shift();
+    imageLoader.queued.delete(job.image);
+    if (!job.image.isConnected || !job.image.dataset.src || job.image.dataset.loading === 'loaded') continue;
+    loadQueuedImage(job.image, job.priority);
+  }
+}
+
+function loadQueuedImage(image, priority) {
+  imageLoader.active += 1;
+  imageLoader.loading.add(image);
+  const attempt = Number(image.dataset.attempt || 0) + 1;
+  image.dataset.attempt = String(attempt);
+  image.dataset.loading = 'loading';
+  const source = image.dataset.src;
+  const requestUrl = attempt === 1 ? source : `${source}${source.includes('?') ? '&' : '?'}retry=${attempt}`;
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    imageLoader.active = Math.max(0, imageLoader.active - 1);
+    imageLoader.loading.delete(image);
+    pumpImageQueue();
+  };
+  image.onload = async () => {
+    try { await image.decode?.(); } catch (_) { /* onload still proves the pixels are available */ }
+    markImageReady(image);
+    finish();
+  };
+  image.onerror = () => {
+    if (attempt <= MAX_IMAGE_RETRIES && image.isConnected) {
+      finish();
+      image.dataset.loading = 'retrying';
+      setTimeout(() => enqueueImage(image, priority), 450 * attempt);
+      return;
+    }
+    if (source !== image.dataset.originalSrc && image.dataset.originalSrc && image.isConnected) {
+      finish();
+      image.dataset.src = image.dataset.originalSrc;
+      image.dataset.attempt = '0';
+      image.dataset.loading = 'fallback';
+      enqueueImage(image, Math.max(0, priority - 1));
+      return;
+    }
+    markImageError(image);
+    finish();
+  };
+  image.src = requestUrl;
+}
+
+function setupAssetLoading() {
+  imageLoader.observer?.disconnect();
+  imageLoader.queue = [];
+  imageLoader.queued = new WeakSet();
+  const images = $$('img.asset-image[data-src]');
+  if (!images.length) return;
+  if ('IntersectionObserver' in window) {
+    imageLoader.observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        enqueueImage(entry.target, Number(entry.target.dataset.priority || 0));
+        imageLoader.observer.unobserve(entry.target);
+      }
+    }), { rootMargin: '700px 0px' });
+    images.forEach(image => imageLoader.observer.observe(image));
+  } else {
+    images.forEach(image => enqueueImage(image, Number(image.dataset.priority || 0)));
+  }
+  images.filter(image => Number(image.dataset.priority || 0) >= 100).forEach(image => enqueueImage(image, Number(image.dataset.priority)));
 }
 
 function mediaCard(id, classes = '', label, detail = '') {
@@ -149,7 +271,7 @@ function gameStudiesPage() {
       const image = asset(item.asset);
       return `<article class="game-study-case" id="${item.id}">
         <div class="game-study-case-head"><span class="game-study-number">${item.no}</span><div><h2>${item.title}</h2><p>${item.titleEn}</p></div><span class="game-study-source">《荒野大镖客：救赎2》 / RDR2</span></div>
-        <figure class="study-image-figure" data-lightbox="${item.asset}"><div class="study-image-frame"><img src="${image.path}" alt="${item.title} / 《荒野大镖客：救赎2》" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.add('no-image');this.remove()"><div class="study-image-fallback"><span>${item.asset} / 场景研究</span><b>${item.title}</b></div></div><figcaption><span>${item.asset} / 游戏环境研究</span><span>Red Dead Redemption II</span></figcaption></figure>
+        <figure class="study-image-figure" data-lightbox="${item.asset}"><div class="study-image-frame"><img class="asset-image study-asset-image" src="${TRANSPARENT_PIXEL}" data-src="${displayPath(image)}" data-original-src="${image.path}" data-asset-id="${item.asset}" data-priority="10" alt="${item.title} / 《荒野大镖客：救赎2》" loading="lazy" decoding="async"><div class="study-image-fallback"><span>${item.asset} / 场景研究</span><b>${item.title}</b></div></div><figcaption><span>${item.asset} / 游戏环境研究</span><span>Red Dead Redemption II</span></figcaption></figure>
         <div class="game-study-analysis"><div><span class="eyebrow">分析要点 / OBSERVATION</span><ul>${item.analysis.map(point => `<li>${point}</li>`).join('')}</ul></div><div class="game-study-keywords"><span class="eyebrow">关键词 / KEYWORDS</span><div>${item.keywords.map(keyword => `<span>${keyword}</span>`).join('')}</div></div></div>
       </article>`;
     }).join('')}</section>
@@ -199,6 +321,7 @@ function bindPageInteractions() {
   }));
   setupReveal();
   setupSectionSpy();
+  setupAssetLoading();
 }
 
 function setupReveal() {
@@ -232,7 +355,17 @@ function setupSectionSpy() {
   sections.forEach(section => observer.observe(section));
 }
 
-function openLightbox() { const id = state.lightboxItems[state.lightboxIndex]; const item = asset(id); $('#lightboxArt').innerHTML = placeholder(id, 'lightbox-placeholder'); $('#lightboxCaption').textContent = `${id} / ${item.name} / ${item.path}`; $('#lightbox').classList.add('open'); $('#lightbox').setAttribute('aria-hidden','false'); $('#lightbox').focus(); document.body.classList.add('is-lightbox-open'); }
+function openLightbox() {
+  const id = state.lightboxItems[state.lightboxIndex];
+  const item = asset(id);
+  $('#lightboxArt').innerHTML = placeholder(id, 'lightbox-placeholder', { original: true });
+  $('#lightboxCaption').textContent = `${id} / ${item.name} / ${item.path}`;
+  $('#lightbox').classList.add('open');
+  $('#lightbox').setAttribute('aria-hidden','false');
+  $('#lightbox').focus();
+  document.body.classList.add('is-lightbox-open');
+  enqueueImage($('.asset-image', $('#lightboxArt')), 200);
+}
 function closeLightbox() { $('#lightbox').classList.remove('open'); $('#lightbox').setAttribute('aria-hidden','true'); document.body.classList.remove('is-lightbox-open'); }
 function stepLightbox(delta) { if (!state.lightboxItems.length) return; state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxItems.length) % state.lightboxItems.length; openLightbox(); }
 
