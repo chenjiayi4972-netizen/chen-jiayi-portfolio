@@ -57,10 +57,10 @@ h1, h2, h3, p { margin-top: 0; }
 .hero-art::before, .media-art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(102, 124, 106, .12), transparent 48%), radial-gradient(circle at 70% 18%, rgba(201, 173, 114, .2), transparent 24%), linear-gradient(160deg, transparent 50%, rgba(0, 0, 0, .48)); }
 .hero-art::after, .media-art::after { content: ''; position: absolute; inset: 8%; border: 1px solid rgba(231, 229, 220, .13); }
 .art-placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 32px; text-align: center; z-index: 1; }
-.asset-image { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+.asset-image { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: none; }
 .art-placeholder.loaded .asset-image { opacity: 1; }
-.art-placeholder.loaded .placeholder-inner { opacity: 0; }
-.placeholder-inner { display: grid; gap: 10px; max-width: 300px; }
+.art-placeholder.loaded .placeholder-inner { opacity: 0; visibility: hidden; pointer-events: none; }
+.placeholder-inner { display: grid; gap: 10px; max-width: 300px; transition: none; }
 .placeholder-index { color: var(--accent); font: 11px var(--mono); letter-spacing: .15em; }
 .placeholder-title { font-size: 18px; letter-spacing: -.02em; }
 .placeholder-note { color: var(--muted); font-size: 11px; }
@@ -388,7 +388,7 @@ body { background: var(--ink); color: var(--paper); font-size: 15px; }
 .media-art.purple::before, .media-art.blue::before { background: linear-gradient(135deg, rgba(163,138,83,.28), transparent 52%), linear-gradient(160deg, transparent 58%, rgba(0,0,0,.24)); }
 .media-card:hover .media-art { border-color: var(--accent); transform: translateY(-3px); }
 .media-card:hover .placeholder-inner { transform: translateY(-3px); }
-.placeholder-inner { transition: opacity .3s ease, transform .3s ease; }
+.placeholder-inner { transition: none; }
 .art-placeholder .placeholder-title { color: inherit; }
 .hero-art .art-placeholder, .project-hero-visual .art-placeholder, .media-art:not(.light) .art-placeholder, .lightbox-art .art-placeholder { color: var(--ink); }
 .hero-art .placeholder-note, .project-hero-visual .placeholder-note, .media-art:not(.light) .placeholder-note, .lightbox-art .placeholder-note { color: rgba(244, 240, 230, .7); }
