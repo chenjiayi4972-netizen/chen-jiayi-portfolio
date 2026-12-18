@@ -106,8 +106,7 @@ function loadQueuedImage(image, priority) {
     imageLoader.loading.delete(image);
     pumpImageQueue();
   };
-  image.onload = async () => {
-    try { await image.decode?.(); } catch (_) { /* onload still proves the pixels are available */ }
+  image.onload = () => {
     markImageReady(image);
     finish();
   };
