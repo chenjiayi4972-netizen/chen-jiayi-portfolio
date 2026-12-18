@@ -50,6 +50,7 @@ async function loadData(attempt = 0) {
 function asset(id) { return state.data.assets[id]; }
 
 function displayPath(item) { return item.displayPath || item.path.replace(/\.(png|jpe?g)$/i, '.webp'); }
+function zoomPath(item) { return item.zoomPath || item.path.replace(/\.(png|jpe?g)$/i, '-zoom.webp'); }
 function imagePriority(id, item, original = false) {
   if (original) return 200;
   if (id === 'A01') return 120;
@@ -60,11 +61,11 @@ function imagePriority(id, item, original = false) {
 
 function placeholder(id, extraClass = '', options = {}) {
   const item = asset(id);
-  const original = options.original === true;
-  const source = original ? item.path : displayPath(item);
-  const priority = imagePriority(id, item, original);
+  const source = displayPath(item);
+  const priority = imagePriority(id, item);
+  const zoomSource = options.lightbox ? zoomPath(item) : '';
   return `<div class="art-placeholder ${extraClass}" data-id="${id}" data-path="${item.path}">
-    <img class="asset-image" src="${TRANSPARENT_PIXEL}" data-src="${source}" data-original-src="${item.path}" data-asset-id="${id}" data-priority="${priority}" alt="${item.name}" loading="lazy" decoding="async"${priority >= 100 ? ' fetchpriority="high"' : ''} />
+    <img class="asset-image" src="${TRANSPARENT_PIXEL}" data-src="${source}" data-zoom-src="${zoomSource}" data-original-src="${item.path}" data-asset-id="${id}" data-priority="${priority}" alt="${item.name}" loading="lazy" decoding="async"${priority >= 100 ? ' fetchpriority="high"' : ''} />
     <div class="placeholder-inner">
       <span class="placeholder-index">${id} / 图像资料</span>
       <span class="placeholder-title">${item.name}</span>
@@ -108,6 +109,7 @@ function loadQueuedImage(image, priority) {
   };
   image.onload = () => {
     markImageReady(image);
+    startZoomUpgrade(image);
     finish();
   };
   image.onerror = () => {
@@ -129,6 +131,31 @@ function loadQueuedImage(image, priority) {
     finish();
   };
   image.src = requestUrl;
+}
+
+function startZoomUpgrade(image, attempt = 0) {
+  const source = image?.dataset.zoomSrc;
+  if (!source || image.dataset.zoomState === 'loading' || image.dataset.zoomState === 'loaded' || image.dataset.zoomState === 'fallback') return;
+  image.dataset.zoomState = 'loading';
+  const candidate = new Image();
+  candidate.decoding = 'async';
+  candidate.onload = () => {
+    if (!image.isConnected) return;
+    image.onload = null;
+    image.onerror = null;
+    image.src = source;
+    image.dataset.zoomState = 'loaded';
+    image.dataset.loading = 'loaded';
+    image.classList.add('zoom-ready');
+  };
+  candidate.onerror = () => {
+    if (attempt < MAX_IMAGE_RETRIES && image.isConnected) {
+      setTimeout(() => startZoomUpgrade(image, attempt + 1), 450 * (attempt + 1));
+      return;
+    }
+    image.dataset.zoomState = 'fallback';
+  };
+  candidate.src = attempt === 0 ? source : `${source}${source.includes('?') ? '&' : '?'}retry=${attempt + 1}`;
 }
 
 function setupAssetLoading() {
@@ -357,7 +384,7 @@ function setupSectionSpy() {
 function openLightbox() {
   const id = state.lightboxItems[state.lightboxIndex];
   const item = asset(id);
-  $('#lightboxArt').innerHTML = placeholder(id, 'lightbox-placeholder', { original: true });
+  $('#lightboxArt').innerHTML = placeholder(id, 'lightbox-placeholder', { lightbox: true });
   $('#lightboxCaption').textContent = `${id} / ${item.name} / ${item.path}`;
   $('#lightbox').classList.add('open');
   $('#lightbox').setAttribute('aria-hidden','false');
