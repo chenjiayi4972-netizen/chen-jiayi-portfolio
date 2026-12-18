@@ -1,10 +1,4 @@
-const CACHE_VERSION = '20261218-imagefix2';
 const state = { data: null, lightboxItems: [], lightboxIndex: 0 };
-
-function versionedAsset(source) {
-  if (!source) return source;
-  return `${source}${source.includes('?') ? '&' : '?'}v=${CACHE_VERSION}`;
-}
 
 function markImageReady(image) {
   const placeholderBox = image.closest('.art-placeholder');
@@ -13,17 +7,11 @@ function markImageReady(image) {
   placeholderBox.closest('.media-art, .card-art, .hero-art, .project-index-art, .profile-photo, .showreel-cover, .lightbox-art')?.classList.add('image-ready');
 }
 
-function markImageError(image) {
-  const placeholderBox = image.closest('.art-placeholder');
-  placeholderBox?.classList.add('image-error');
-  image.remove();
-}
-
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
 async function loadData() {
-  const response = await fetch(`data/portfolio.json?v=${CACHE_VERSION}`, { cache: 'no-store' });
+  const response = await fetch('data/portfolio.json');
   if (!response.ok) throw new Error('portfolio.json load failed');
   state.data = await response.json();
 }
@@ -33,7 +21,7 @@ function asset(id) { return state.data.assets[id]; }
 function placeholder(id, extraClass = '') {
   const item = asset(id);
   return `<div class="art-placeholder ${extraClass}" data-id="${id}" data-path="${item.path}">
-    <img class="asset-image" src="${versionedAsset(item.path)}" alt="${item.name}" loading="eager" decoding="async" onload="markImageReady(this)" onerror="markImageError(this)" />
+    <img class="asset-image" src="${item.path}" alt="${item.name}" loading="lazy" onload="markImageReady(this)" onerror="this.remove()" />
     <div class="placeholder-inner">
       <span class="placeholder-index">${id} / 图像资料</span>
       <span class="placeholder-title">${item.name}</span>
@@ -60,7 +48,7 @@ function videoBlock() {
       <span class="eyebrow">二维码观看 / QR VIEWING</span>
       <h3>完整项目视频</h3>
       <p>通过实时场景展示、镜头叙事与交互演示，呈现《归潮》的整体环境氛围、空间设计及游戏美术制作成果。</p>
-      <div class="showreel-qr-frame"><img src="${versionedAsset(site.videoQr)}" alt="《归潮》项目视频二维码" loading="eager" decoding="async"></div>
+      <div class="showreel-qr-frame"><img src="${site.videoQr}" alt="《归潮》项目视频二维码" loading="lazy"></div>
       <strong>扫码观看完整项目视频</strong>
       ${videoUrl ? `<a class="button primary showreel-link" href="${videoUrl}" target="_blank" rel="noopener noreferrer">点击观看完整视频 <span>↗</span></a>` : ''}
     </div>
@@ -76,15 +64,15 @@ function home() {
         <h1>${s.name}<br><em>${s.nameEn}</em></h1>
         <p class="hero-subtitle">${s.tagline}<span class="hero-subtitle-en">${s.taglineEn}</span></p>
         <p class="hero-intro">${s.intro}</p>
-        <div class="action-row"><a class="button primary home-projects-cta" href="#/projects" aria-label="查看作品集，进入作品项目"><span class="home-cta-cn">查看作品集</span><span class="home-cta-en">VIEW PORTFOLIO</span><span class="home-cta-arrow">→</span></a><a class="button" href="#showreel">观看演示 <span>▶</span></a></div>
+        <div class="action-row"><a class="button primary" href="#/projects">查看项目 <span>↗</span></a><a class="button" href="#showreel">观看演示 <span>▶</span></a></div>
       </div>
       <div class="hero-art" data-lightbox="A01">${placeholder('A01')}<div class="art-footer"><span>PROJECT 01 / 归潮</span><span>MAIN VISUAL ↗</span></div></div>
     </section>
     <section class="section" id="selected-projects">
-      <div class="section-head home-projects-head"><div><span class="home-projects-kicker">01 / VIEW PROJECTS</span><h2>作品项目 <em>SELECTED PROJECTS</em></h2></div><div class="home-projects-side"><p>从这里开始浏览我的环境美术与建筑空间项目，查看完整制作过程。</p><a href="#/projects">查看全部项目 <span>→</span></a></div></div>
+      <div class="section-head"><h2>精选项目 <em>SELECTED PROJECTS</em></h2><p>围绕环境叙事、建筑空间与实时场景，呈现从概念设计到引擎整合的制作过程。</p></div>
       <div class="project-list">
-        <article class="project-card project-card-link" data-card-link="#/projects/return-to-the-tide" role="link" tabindex="0" aria-label="查看《归潮》项目详情"><div class="card-art">${placeholder('A02')}</div><div class="card-meta"><div><div class="card-number">项目 01 / PROJECT 01</div><h3>《归潮》<span>RETURN TO THE TIDE</span></h3><p>潮汕侨乡文化三维游戏环境设计。以码头、断桥与祠堂串联离乡、岁月与归来的空间叙事。</p></div><div class="card-footer"><span>游戏环境美术 / UE5</span><span class="card-footer-link">查看项目详情 <b>→</b></span></div></div></article>
-        <article class="project-card project-card-link" data-card-link="#/projects/fantasy-castle" role="link" tabindex="0" aria-label="查看幻想城堡项目详情"><div class="card-art">${placeholder('B01')}</div><div class="card-meta"><div><div class="card-number">项目 02 / PROJECT 02</div><h3>幻想城堡<span>FANTASY CASTLE</span></h3><p>三维辅助环境概念设计。通过模型重组、透视建立与手绘调整，探索西式幻想建筑的空间与氛围。</p></div><div class="card-footer"><span>环境概念设计 / 模型重组</span><span class="card-footer-link">查看项目详情 <b>→</b></span></div></div></article>
+        <article class="project-card"><div class="card-art">${placeholder('A02')}</div><div class="card-meta"><div><div class="card-number">项目 01 / PROJECT 01</div><h3>《归潮》<span>RETURN TO THE TIDE</span></h3><p>潮汕侨乡文化三维游戏环境设计。以码头、断桥与祠堂串联离乡、岁月与归来的空间叙事。</p></div><div class="card-footer"><span>游戏环境美术 / UE5</span><a href="#/projects/return-to-the-tide">查看项目 ↗</a></div></div></article>
+        <article class="project-card"><div class="card-art">${placeholder('B01')}</div><div class="card-meta"><div><div class="card-number">项目 02 / PROJECT 02</div><h3>幻想城堡<span>FANTASY CASTLE</span></h3><p>三维辅助环境概念设计。通过模型重组、透视建立与手绘调整，探索西式幻想建筑的空间与氛围。</p></div><div class="card-footer"><span>环境概念设计 / 模型重组</span><a href="#/projects/fantasy-castle">查看项目 ↗</a></div></div></article>
       </div>
     </section>
     <section class="section showreel-section" id="showreel"><div class="section-head"><h2>项目视频展示 <em>PROJECT SHOWREEL</em></h2><p>通过实时场景展示、镜头叙事与交互演示，呈现《归潮》的整体环境氛围、空间设计及游戏美术制作成果。</p></div>${videoBlock()}</section>
@@ -100,7 +88,7 @@ function projectsPage() {
     <section class="projects-index reveal is-visible"><div class="projects-index-head"><span class="eyebrow">项目索引 / PROJECT INDEX 02</span><span>游戏环境美术 / 环境概念设计</span></div><div class="projects-index-grid">${projects.map(([id, project], index) => {
       const cover = asset(project.cover);
       const tone = id === 'fantasy-castle' ? 'purple' : 'green';
-      return `<article class="project-index-card project-index-link-card" data-card-link="#/projects/${id}" role="link" tabindex="0" aria-label="查看${project.title}项目详情"><a class="project-index-art ${tone}" href="#/projects/${id}" aria-label="查看${project.title}项目详情">${placeholder(project.cover)}<span class="project-index-count">${String(index + 1).padStart(2, '0')}</span><span class="project-index-open">查看项目详情 <b>→</b></span></a><div class="project-index-copy"><div><span class="card-number">${project.number}<small>${project.numberEn || ''}</small></span><h2>${project.title}<span>${project.titleEn}</span></h2><p>${project.type}<span class="project-type-en">${project.typeEn || ''}</span></p><p class="project-index-intro">${project.intro}</p></div><div class="project-index-meta"><span>${project.role}<small>${project.roleEn || ''}</small></span><a href="#/projects/${id}">查看项目详情 <b>→</b></a></div></div></article>`;
+      return `<article class="project-index-card"><a class="project-index-art ${tone}" href="#/projects/${id}" aria-label="查看${project.title}项目">${placeholder(project.cover)}<span class="project-index-count">${String(index + 1).padStart(2, '0')}</span><span class="project-index-open">查看项目 ↗</span></a><div class="project-index-copy"><div><span class="card-number">${project.number}<small>${project.numberEn || ''}</small></span><h2>${project.title}<span>${project.titleEn}</span></h2><p>${project.type}<span class="project-type-en">${project.typeEn || ''}</span></p><p class="project-index-intro">${project.intro}</p></div><div class="project-index-meta"><span>${project.role}<small>${project.roleEn || ''}</small></span><a href="#/projects/${id}">查看制作过程 ↗</a></div></div></article>`;
     }).join('')}</div></section>
   </div>`;
 }
@@ -161,7 +149,7 @@ function gameStudiesPage() {
       const image = asset(item.asset);
       return `<article class="game-study-case" id="${item.id}">
         <div class="game-study-case-head"><span class="game-study-number">${item.no}</span><div><h2>${item.title}</h2><p>${item.titleEn}</p></div><span class="game-study-source">《荒野大镖客：救赎2》 / RDR2</span></div>
-        <figure class="study-image-figure" data-lightbox="${item.asset}"><div class="study-image-frame"><img src="${versionedAsset(image.path)}" alt="${item.title} / 《荒野大镖客：救赎2》" loading="eager" decoding="async" onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.add('no-image');this.remove()"><div class="study-image-fallback"><span>${item.asset} / 场景研究</span><b>${item.title}</b></div></div><figcaption><span>${item.asset} / 游戏环境研究</span><span>Red Dead Redemption II</span></figcaption></figure>
+        <figure class="study-image-figure" data-lightbox="${item.asset}"><div class="study-image-frame"><img src="${image.path}" alt="${item.title} / 《荒野大镖客：救赎2》" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.add('no-image');this.remove()"><div class="study-image-fallback"><span>${item.asset} / 场景研究</span><b>${item.title}</b></div></div><figcaption><span>${item.asset} / 游戏环境研究</span><span>Red Dead Redemption II</span></figcaption></figure>
         <div class="game-study-analysis"><div><span class="eyebrow">分析要点 / OBSERVATION</span><ul>${item.analysis.map(point => `<li>${point}</li>`).join('')}</ul></div><div class="game-study-keywords"><span class="eyebrow">关键词 / KEYWORDS</span><div>${item.keywords.map(keyword => `<span>${keyword}</span>`).join('')}</div></div></div>
       </article>`;
     }).join('')}</section>
@@ -254,17 +242,7 @@ window.addEventListener('hashchange', () => {
   render();
 });
 window.addEventListener('scroll', () => $('.back-top')?.classList.toggle('visible', window.scrollY > 500));
-document.addEventListener('keydown', event => {
-  const card = event.target instanceof Element ? event.target.closest('[data-card-link]') : null;
-  if (card && (event.key === 'Enter' || event.key === ' ')) {
-    event.preventDefault();
-    location.hash = card.dataset.cardLink;
-    return;
-  }
-  if (event.key === 'Escape') closeLightbox();
-  if (event.key === 'ArrowLeft') stepLightbox(-1);
-  if (event.key === 'ArrowRight') stepLightbox(1);
-});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); if (event.key === 'ArrowLeft') stepLightbox(-1); if (event.key === 'ArrowRight') stepLightbox(1); });
 document.addEventListener('click', event => {
   if (!(event.target instanceof Element)) return;
   const chapterLink = event.target.closest('.project-nav a[href^="#"]');
@@ -278,12 +256,6 @@ document.addEventListener('click', event => {
       history.replaceState(null, '', `${location.pathname}${location.search}${chapterLink.getAttribute('href')}`);
       return;
     }
-  }
-  const card = event.target.closest('[data-card-link]');
-  if (card && !event.target.closest('a, button')) {
-    event.preventDefault();
-    location.hash = card.dataset.cardLink;
-    return;
   }
   if (event.target === $('#lightbox')) closeLightbox();
   if (event.target.closest('.lightbox-close')) closeLightbox();
