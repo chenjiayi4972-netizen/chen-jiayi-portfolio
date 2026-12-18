@@ -21,7 +21,7 @@ function asset(id) { return state.data.assets[id]; }
 function placeholder(id, extraClass = '') {
   const item = asset(id);
   return `<div class="art-placeholder ${extraClass}" data-id="${id}" data-path="${item.path}">
-    <img class="asset-image" src="${item.path}" alt="${item.name}" loading="lazy" onload="markImageReady(this)" onerror="this.remove()" />
+    <img class="asset-image" src="${item.path}" alt="${item.name}" loading="eager" decoding="async" onload="markImageReady(this)" onerror="this.remove()" />
     <div class="placeholder-inner">
       <span class="placeholder-index">${id} / 图像资料</span>
       <span class="placeholder-title">${item.name}</span>
@@ -48,7 +48,7 @@ function videoBlock() {
       <span class="eyebrow">二维码观看 / QR VIEWING</span>
       <h3>完整项目视频</h3>
       <p>通过实时场景展示、镜头叙事与交互演示，呈现《归潮》的整体环境氛围、空间设计及游戏美术制作成果。</p>
-      <div class="showreel-qr-frame"><img src="${site.videoQr}" alt="《归潮》项目视频二维码" loading="lazy"></div>
+      <div class="showreel-qr-frame"><img src="${site.videoQr}" alt="《归潮》项目视频二维码" loading="eager" decoding="async"></div>
       <strong>扫码观看完整项目视频</strong>
       ${videoUrl ? `<a class="button primary showreel-link" href="${videoUrl}" target="_blank" rel="noopener noreferrer">点击观看完整视频 <span>↗</span></a>` : ''}
     </div>
@@ -149,7 +149,7 @@ function gameStudiesPage() {
       const image = asset(item.asset);
       return `<article class="game-study-case" id="${item.id}">
         <div class="game-study-case-head"><span class="game-study-number">${item.no}</span><div><h2>${item.title}</h2><p>${item.titleEn}</p></div><span class="game-study-source">《荒野大镖客：救赎2》 / RDR2</span></div>
-        <figure class="study-image-figure" data-lightbox="${item.asset}"><div class="study-image-frame"><img src="${image.path}" alt="${item.title} / 《荒野大镖客：救赎2》" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.add('no-image');this.remove()"><div class="study-image-fallback"><span>${item.asset} / 场景研究</span><b>${item.title}</b></div></div><figcaption><span>${item.asset} / 游戏环境研究</span><span>Red Dead Redemption II</span></figcaption></figure>
+        <figure class="study-image-figure" data-lightbox="${item.asset}"><div class="study-image-frame"><img src="${image.path}" alt="${item.title} / 《荒野大镖客：救赎2》" loading="eager" decoding="async" onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.add('no-image');this.remove()"><div class="study-image-fallback"><span>${item.asset} / 场景研究</span><b>${item.title}</b></div></div><figcaption><span>${item.asset} / 游戏环境研究</span><span>Red Dead Redemption II</span></figcaption></figure>
         <div class="game-study-analysis"><div><span class="eyebrow">分析要点 / OBSERVATION</span><ul>${item.analysis.map(point => `<li>${point}</li>`).join('')}</ul></div><div class="game-study-keywords"><span class="eyebrow">关键词 / KEYWORDS</span><div>${item.keywords.map(keyword => `<span>${keyword}</span>`).join('')}</div></div></div>
       </article>`;
     }).join('')}</section>
