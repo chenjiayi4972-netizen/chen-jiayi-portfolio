@@ -6,8 +6,10 @@ const imageLoader = {
   queue: [],
   queued: new WeakSet(),
   loading: new WeakSet(),
-  observer: null,
-  maxConcurrent: /(^|-)2g/.test(navigator.connection?.effectiveType || '') ? 1 : 2
+  activeImages: new Set(),
+  prefetchObserver: null,
+  viewportObserver: null,
+  maxConcurrent: /(^|-)2g/.test(navigator.connection?.effectiveType || '') ? 2 : 4
 };
 
 function markImageReady(image) {
@@ -75,9 +77,16 @@ function placeholder(id, extraClass = '', options = {}) {
 }
 
 function enqueueImage(image, priority = 0) {
-  if (!image?.isConnected || !image.dataset.src || image.dataset.loading === 'loaded' || imageLoader.loading.has(image) || imageLoader.queued.has(image)) return;
+  if (!image?.isConnected || !image.dataset.src || image.dataset.loading === 'loaded' || imageLoader.loading.has(image)) return;
+  const nextPriority = Math.max(Number(image.dataset.priority || 0), Number(priority));
+  const queuedJob = imageLoader.queue.find(job => job.image === image);
+  if (queuedJob) {
+    queuedJob.priority = Math.max(queuedJob.priority, nextPriority);
+    imageLoader.queue.sort((a, b) => b.priority - a.priority);
+    return;
+  }
   imageLoader.queued.add(image);
-  imageLoader.queue.push({ image, priority: Number(image.dataset.priority || priority) });
+  imageLoader.queue.push({ image, priority: nextPriority });
   pumpImageQueue();
 }
 
@@ -94,6 +103,7 @@ function pumpImageQueue() {
 function loadQueuedImage(image, priority) {
   imageLoader.active += 1;
   imageLoader.loading.add(image);
+  imageLoader.activeImages.add(image);
   const attempt = Number(image.dataset.attempt || 0) + 1;
   image.dataset.attempt = String(attempt);
   image.dataset.loading = 'loading';
@@ -105,6 +115,7 @@ function loadQueuedImage(image, priority) {
     finished = true;
     imageLoader.active = Math.max(0, imageLoader.active - 1);
     imageLoader.loading.delete(image);
+    imageLoader.activeImages.delete(image);
     pumpImageQueue();
   };
   image.onload = () => {
@@ -159,19 +170,37 @@ function startZoomUpgrade(image, attempt = 0) {
 }
 
 function setupAssetLoading() {
-  imageLoader.observer?.disconnect();
+  imageLoader.activeImages.forEach(image => {
+    image.onload = null;
+    image.onerror = null;
+    image.src = TRANSPARENT_PIXEL;
+  });
+  imageLoader.activeImages.clear();
+  imageLoader.active = 0;
+  imageLoader.loading = new WeakSet();
+  imageLoader.prefetchObserver?.disconnect();
+  imageLoader.viewportObserver?.disconnect();
   imageLoader.queue = [];
   imageLoader.queued = new WeakSet();
   const images = $$('img.asset-image[data-src]');
   if (!images.length) return;
   if ('IntersectionObserver' in window) {
-    imageLoader.observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    imageLoader.prefetchObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
         enqueueImage(entry.target, Number(entry.target.dataset.priority || 0));
-        imageLoader.observer.unobserve(entry.target);
+        imageLoader.prefetchObserver.unobserve(entry.target);
       }
-    }), { rootMargin: '700px 0px' });
-    images.forEach(image => imageLoader.observer.observe(image));
+    }), { rootMargin: '1200px 0px' });
+    imageLoader.viewportObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        enqueueImage(entry.target, Number(entry.target.dataset.priority || 0) + 50);
+        imageLoader.viewportObserver.unobserve(entry.target);
+      }
+    }), { rootMargin: '0px' });
+    images.forEach(image => {
+      imageLoader.prefetchObserver.observe(image);
+      imageLoader.viewportObserver.observe(image);
+    });
   } else {
     images.forEach(image => enqueueImage(image, Number(image.dataset.priority || 0)));
   }
