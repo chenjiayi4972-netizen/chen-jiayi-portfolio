@@ -53,8 +53,8 @@ function placeholder(id, extraClass = '', options = {}) {
   const source = displayPath(item);
   const priority = imagePriority(id, item);
   const zoomSource = options.lightbox ? zoomPath(item) : '';
-  const loading = 'eager';
-  const fetchPriority = priority >= 100 ? 'high' : 'auto';
+  const loading = priority >= 90 ? 'eager' : 'lazy';
+  const fetchPriority = priority >= 100 ? 'high' : priority >= 90 ? 'auto' : 'low';
   return `<div class="art-placeholder ${extraClass}" data-id="${id}" data-path="${item.path}">
     <img class="asset-image" src="${source}" data-zoom-src="${zoomSource}" data-asset-id="${id}" data-priority="${priority}" alt="${item.name}" loading="${loading}" decoding="async" fetchpriority="${fetchPriority}" />
     <div class="placeholder-inner">
@@ -222,7 +222,7 @@ function gameStudiesPage() {
       const image = asset(item.asset);
       return `<article class="game-study-case" id="${item.id}">
         <div class="game-study-case-head"><span class="game-study-number">${item.no}</span><div><h2>${item.title}</h2><p>${item.titleEn}</p></div><span class="game-study-source">《荒野大镖客：救赎2》 / RDR2</span></div>
-        <figure class="study-image-figure" data-lightbox="${item.asset}"><div class="study-image-frame"><img class="asset-image study-asset-image" src="${displayPath(image)}" data-asset-id="${item.asset}" data-priority="10" alt="${item.title} / 《荒野大镖客：救赎2》" loading="eager" decoding="async" fetchpriority="auto"><div class="study-image-fallback"><span>${item.asset} / 场景研究</span><b>${item.title}</b></div></div><figcaption><span>${item.asset} / 游戏环境研究</span><span>Red Dead Redemption II</span></figcaption></figure>
+        <figure class="study-image-figure" data-lightbox="${item.asset}"><div class="study-image-frame"><img class="asset-image study-asset-image" src="${displayPath(image)}" data-asset-id="${item.asset}" data-priority="10" alt="${item.title} / 《荒野大镖客：救赎2》" loading="lazy" decoding="async" fetchpriority="low"><div class="study-image-fallback"><span>${item.asset} / 场景研究</span><b>${item.title}</b></div></div><figcaption><span>${item.asset} / 游戏环境研究</span><span>Red Dead Redemption II</span></figcaption></figure>
         <div class="game-study-analysis"><div><span class="eyebrow">分析要点 / OBSERVATION</span><ul>${item.analysis.map(point => `<li>${point}</li>`).join('')}</ul></div><div class="game-study-keywords"><span class="eyebrow">关键词 / KEYWORDS</span><div>${item.keywords.map(keyword => `<span>${keyword}</span>`).join('')}</div></div></div>
       </article>`;
     }).join('')}</section>
