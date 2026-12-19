@@ -234,8 +234,8 @@ h1, h2, h3, p { margin-top: 0; }
 .lightbox { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: 70px 1fr 70px; place-items: center; padding: 5vh 4vw; background: rgba(10, 13, 12, .97); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 .lightbox.open { opacity: 1; pointer-events: auto; }
 .lightbox-figure { width: min(1100px, 80vw); margin: 0; }
-.lightbox-art { min-height: min(70vh, 700px); position: relative; background: var(--panel-2); border: 1px solid var(--line); }
-.lightbox-art::after { content: ''; position: absolute; inset: 8%; border: 1px solid rgba(231,229,220,.18); }
+.lightbox-art { min-height: min(70vh, 700px); position: relative; background: #181818; border: 0; }
+.lightbox-art::after { content: none; }
 .lightbox-art .placeholder-inner { position: absolute; inset: 0; margin: auto; height: max-content; text-align: center; }
 .lightbox figcaption { padding-top: 12px; color: var(--muted); font: 11px var(--mono); }
 .lightbox-close, .lightbox-prev, .lightbox-next { border: 0; background: transparent; font-size: 28px; }
@@ -404,10 +404,8 @@ body { background: var(--ink); color: var(--paper); font-size: 15px; }
 .site-footer { background: var(--ink-2); border-color: var(--line); color: var(--paper-dim); }
 .footer-right a { color: var(--accent-2); }
 .back-top { background: var(--accent-2); color: var(--ink); border-color: var(--accent-2); }
-.lightbox { background: rgba(38, 61, 51, .97); }
-.lightbox-close { color: var(--ink); }
-.lightbox figcaption { color: rgba(244, 240, 230, .72); }
-.lightbox-prev, .lightbox-next { color: var(--accent); }
+.lightbox { background: #181818; }
+.lightbox-close, .lightbox-prev, .lightbox-next, .lightbox figcaption { color: #E6E6E6; }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease var(--reveal-delay, 0ms), transform .65s ease var(--reveal-delay, 0ms); }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -498,13 +496,13 @@ body { background: var(--ink); color: var(--paper); font-size: 15px; }
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid rgba(244, 240, 230, .65);
-  background: var(--accent);
-  color: var(--accent-2);
+  border: 0;
+  background: transparent;
+  color: #E6E6E6;
   font-size: 28px;
   line-height: 1;
 }
-.lightbox-close:hover { background: var(--ink); color: var(--paper); }
+.lightbox-close:hover { background: transparent; color: #FFFFFF; }
 @media (max-width: 650px) {
   .lightbox { padding: 54px 5vw 24px; }
   .lightbox-figure, .lightbox-art { width: 90vw; max-width: 90vw; }
