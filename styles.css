@@ -571,6 +571,9 @@ body { background: var(--ink); color: var(--paper); font-size: 15px; }
 .project-section#final .media-art {
   min-height: 0;
 }
+.project-section#final .media-card:nth-child(4) .media-art {
+  aspect-ratio: 16 / 10 !important;
+}
 .project-section#final .asset-image {
   object-fit: contain;
 }
