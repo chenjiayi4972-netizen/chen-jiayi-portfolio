@@ -375,13 +375,14 @@ body { background: var(--ink); color: var(--paper); font-size: 15px; }
 .project-index-art .project-index-count, .project-index-art .project-index-open { position: absolute; z-index: 3; color: var(--accent); font: 10px var(--mono); letter-spacing: .1em; }
 .project-index-count { top: 22px; left: 24px; }
 .project-index-open { right: 24px; bottom: 20px; }
+.project-index-art .project-index-open { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; background: #A84F31; color: #FFFFFF; font: 600 16px/1.2 var(--sans); letter-spacing: 0; opacity: 1; visibility: visible; }
 .project-index-copy { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 4vw, 58px); }
 .project-index-copy h2 { margin: 24px 0 8px; font-size: clamp(34px, 4.5vw, 65px); line-height: .92; letter-spacing: -.07em; }
 .project-index-copy h2 span { display: block; margin-top: 12px; color: var(--muted); font: italic .38em var(--serif); letter-spacing: 0; }
 .project-index-copy p { color: var(--paper-dim); font-size: 13px; }
 .project-index-copy .project-index-intro { max-width: 390px; margin-top: 20px; }
 .project-index-meta { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); }
-.project-index-meta a { color: var(--accent-2); white-space: nowrap; }
+.project-index-meta a { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; background: #A84F31; color: #FFFFFF; font: 600 16px/1.2 var(--sans); letter-spacing: 0; white-space: nowrap; }
 .project-section-title, .project-status { border-color: var(--line); }
 .note-box { color: var(--paper-dim); background: rgba(163, 138, 83, .1); border-color: var(--accent); }
 .media-art { border-color: rgba(244, 240, 230, .18); transition: border-color .3s ease, transform .3s ease; }
